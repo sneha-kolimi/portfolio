@@ -1,0 +1,148 @@
+.experience {
+  padding: var(--spacing-2xl);
+  background-color: var(--bg-primary);
+}
+
+.experience-items {
+  margin-top: var(--spacing-xl);
+}
+
+.experience-item {
+  background-color: var(--bg-secondary);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--spacing-xl);
+  border-left: 4px solid var(--accent);
+  transition: all var(--transition-base);
+  animation: slideInLeft 0.6s ease-out;
+}
+
+.experience-item:hover {
+  transform: translateX(4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.experience-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--spacing-lg);
+  gap: var(--spacing-md);
+}
+
+.experience-header h3 {
+  color: var(--primary);
+  margin-bottom: var(--spacing-sm);
+  font-size: 1.25rem;
+}
+
+.company-name {
+  color: var(--accent);
+  font-weight: 600;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.period {
+  background-color: var(--bg-primary);
+  color: var(--text-secondary);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.duties-list {
+  list-style: none;
+  margin-bottom: var(--spacing-lg);
+  padding-left: 0;
+}
+
+.duties-list li {
+  padding-left: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+  position: relative;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+.duties-list li:last-child {
+  margin-bottom: 0;
+}
+
+.duties-list li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: bold;
+}
+
+.devops-section {
+  margin-top: var(--spacing-lg);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--neutral-200);
+}
+
+.devops-section h4 {
+  color: var(--primary);
+  margin-bottom: var(--spacing-md);
+  font-size: 1rem;
+}
+
+.devops-list {
+  list-style: none;
+  padding-left: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-md);
+}
+
+.devops-list li {
+  padding-left: var(--spacing-lg);
+  position: relative;
+  color: var(--text-secondary);
+}
+
+.devops-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--success);
+  font-weight: bold;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .experience {
+    padding: var(--spacing-xl);
+  }
+
+  .experience-item {
+    padding: var(--spacing-lg);
+  }
+
+  .experience-header {
+    flex-direction: column;
+  }
+
+  .period {
+    width: 100%;
+    text-align: center;
+  }
+
+  .devops-list {
+    grid-template-columns: 1fr;
+  }
+}
